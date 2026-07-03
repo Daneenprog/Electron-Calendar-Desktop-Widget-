@@ -1,0 +1,127 @@
+:root {
+  --paper: #fbf6ec;
+  --paper-shadow: #efe4c9;
+  --ink: #23231f;
+  --accent: #4b6455;
+  --muted: #8a8776;
+  --brass: #b8935a;
+  --brass-dark: #8f7143;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.widget {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  position: relative;
+  width: 200px;
+  filter: drop-shadow(0 10px 16px rgba(35, 35, 31, 0.22));
+}
+
+/* second sheet peeking out from underneath, suggests a stack of days */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 6px -6px -10px 6px;
+  background: var(--paper-shadow);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 90%,
+    87.5% 100%,
+    75% 88%,
+    62.5% 100%,
+    50% 88%,
+    37.5% 100%,
+    25% 88%,
+    12.5% 100%,
+    0% 88%
+  );
+  z-index: 0;
+}
+
+.rings {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 44px;
+  margin-bottom: -9px;
+}
+
+.ring {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: inset 0 0 0 5px var(--paper), 0 1px 1px var(--brass-dark);
+}
+
+.face {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 90%,
+    87.5% 100%,
+    75% 88%,
+    62.5% 100%,
+    50% 88%,
+    37.5% 100%,
+    25% 88%,
+    12.5% 100%,
+    0% 88%
+  );
+  padding: 22px 0 34px;
+  text-align: center;
+}
+
+.month {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  color: var(--accent);
+}
+
+.day {
+  margin: 4px 0;
+  font-family: "Fraunces", serif;
+  font-size: 74px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.weekday {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
